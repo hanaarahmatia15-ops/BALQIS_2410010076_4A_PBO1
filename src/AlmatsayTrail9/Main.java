@@ -34,9 +34,16 @@ public class Main {
             System.out.println("4. Daftar Peserta");
             System.out.println("5. Keluar");
             System.out.println("======================================");
-            System.out.print("Pilih Menu : ");
-            pilihan = input.nextInt();
-            input.nextLine();
+            try {
+                System.out.print("Pilih Menu : ");
+                pilihan = input.nextInt();
+                input.nextLine();
+            } catch (Exception e) {
+                System.out.println("\nInput harus berupa angka!");
+                input.nextLine(); // membersihkan input yang salah
+                pilihan = 0;
+                continue;
+            }
 
             switch (pilihan) {
 
@@ -123,9 +130,20 @@ public class Main {
                                 + daftarClub[i].getNamaClub());
                     }
 
-                    System.out.print("Pilih Club : ");
-                    int pilihClub = input.nextInt();
-                    input.nextLine();
+                    int pilihClub;
+                        try {
+                            System.out.print("Pilih Club : ");
+                            pilihClub = input.nextInt();
+                            input.nextLine();
+
+                            if (pilihClub < 1 || pilihClub > jumlahClub) {
+                                throw new Exception("Pilihan club tidak tersedia.");
+                            }
+
+                        } catch (Exception e) {
+                            System.out.println("Error : " + e.getMessage());
+                            break;
+                        }
 
                     Rider rider = new Rider(
                             nama,
@@ -156,9 +174,20 @@ public class Main {
                                 + daftarRider[i].getNamaRider());
                     }
 
-                    System.out.print("Pilih Rider : ");
-                    int pilihRider = input.nextInt();
-                    input.nextLine();
+                    int pilihRider;
+                        try {
+                            System.out.print("Pilih Rider : ");
+                            pilihRider = input.nextInt();
+                            input.nextLine();
+
+                            if (pilihRider < 1 || pilihRider > jumlahRider) {
+                                throw new Exception("Rider tidak ditemukan.");
+                            }
+
+                        } catch (Exception e) {
+                            System.out.println("Error : " + e.getMessage());
+                            break;
+                        }
 
                     Rider riderPilih = daftarRider[pilihRider - 1];
 
@@ -172,8 +201,19 @@ public class Main {
                     System.out.println("2. Extreme Trail");
                     System.out.print("Pilih : ");
 
-                    int pilihKategori = input.nextInt();
-                    input.nextLine();
+                    int pilihKategori;
+                        try {
+                            pilihKategori = input.nextInt();
+                            input.nextLine();
+
+                            if (pilihKategori != 1 && pilihKategori != 2) {
+                                throw new Exception("Kategori tidak tersedia.");
+                            }
+
+                        } catch (Exception e) {
+                            System.out.println("Error : " + e.getMessage());
+                            break;
+                        }
 
                     Kategori kategori;
 
@@ -188,8 +228,19 @@ public class Main {
                     System.out.println("2. Belum Lunas");
                     System.out.print("Pilih : ");
 
-                    int bayar = input.nextInt();
-                    input.nextLine();
+                    int bayar;
+                        try {
+                            bayar = input.nextInt();
+                            input.nextLine();
+
+                            if (bayar != 1 && bayar != 2) {
+                                throw new Exception("Status pembayaran tidak valid.");
+                            }
+
+                        } catch (Exception e) {
+                            System.out.println("Error : " + e.getMessage());
+                            break;
+                        }
 
                     String status;
 
