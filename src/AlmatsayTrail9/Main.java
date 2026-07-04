@@ -12,6 +12,9 @@ public class Main {
                 "Almatsay 9 Trail Adventure",
                 "Kiram Park, Kalimantan Selatan",
                 "20 September 2026");
+        
+        // Mutator
+        event.setLokasi("Kiram Park, Kalimantan Selatan");
 
         Club[] daftarClub = new Club[100];
         Rider[] daftarRider = new Rider[100];
